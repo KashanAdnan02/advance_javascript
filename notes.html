@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OOP in JavaScript - Roman English Guide</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      header {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        border-bottom: 2px solid #2575fc;
+        padding-bottom: 5px;
+      }
+
+      pre {
+        background: #1e293b;
+        color: #fff;
+        padding: 15px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+
+      .task {
+        background: #e0f2fe;
+        padding: 15px;
+        border-left: 5px solid #0284c7;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Object Oriented Programming (OOP)</h1>
+      <p>Roman English Guide for Students</p>
+    </header>
+
+    <div class="container">
+      <section>
+        <h2>OOP Kya Hai?</h2>
+        <p>
+          OOP ka matlab hai real world cheezon ko code me objects ki form me
+          banana. Har object ke paas data (properties) aur actions (methods)
+          hote hain.
+        </p>
+
+        <p>
+          <b>Simple Line:</b> Har cheez ko object bana do jisme data aur
+          behavior dono ho.
+        </p>
+      </section>
+
+      <section>
+        <h2>Real Life Example</h2>
+        <p>Car ek object hai:</p>
+        <ul>
+          <li>Color (property)</li>
+          <li>Speed (property)</li>
+          <li>Start() (method)</li>
+          <li>Stop() (method)</li>
+        </ul>
+      </section>
+      <section>
+        <h2>OOP Konsi Problems Solve Karta Hai?</h2>
+
+        <h3>1. Spaghetti Code (Messy Code)</h3>
+        <p>
+          Jab code bohat zyada lamba aur mix ho jata hai (functions + variables
+          sab ek jagah), to samajhna aur debug karna mushkil ho jata hai.
+        </p>
+        <p>
+          <b>Solution:</b> OOP code ko objects me divide karta hai → clean aur
+          organized banata hai.
+        </p>
+
+        <h3>2. Code Reusability</h3>
+        <p>Normal programming me same code baar baar likhna padta hai.</p>
+        <p>
+          <b>Solution:</b> Inheritance use karke ek class ka code dusri classes
+          reuse kar sakti hain.
+        </p>
+
+        <pre><code>class Animal {
+    eat() {
+        console.log("Khana kha raha hai");
+    }
+}
+
+class Dog extends Animal {}
+class Cat extends Animal {}</code></pre>
+
+        <h3>3. Data Security (Protection)</h3>
+        <p>
+          Kabhi kabhi sensitive data (jaise bank balance) ko direct access se
+          bachana hota hai.
+        </p>
+        <p><b>Solution:</b> Encapsulation data ko private bana deta hai.</p>
+
+        <pre><code>class Bank {
+    #balance = 1000;
+
+    getBalance() {
+        return this.#balance;
+    }
+}</code></pre>
+
+        <h3>4. Complex Systems Ko Manage Karna</h3>
+        <p>
+          Large applications (games, apps, websites) me bohat complexity hoti
+          hai.
+        </p>
+        <p>
+          <b>Solution:</b> OOP system ko small objects me divide karta hai →
+          easy to manage.
+        </p>
+
+        <h3>5. Real World Modeling</h3>
+        <p>
+          Procedural programming real life ko accurately represent nahi karti.
+        </p>
+        <p>
+          <b>Solution:</b> OOP real-world entities (Car, User, Bank) ko directly
+          code me map karta hai.
+        </p>
+
+        <pre><code>class User {
+    constructor(name) {
+        this.name = name;
+    }
+
+    login() {
+        console.log(this.name + " logged in");
+    }
+}</code></pre>
+
+        <h3>6. Flexibility & Scalability</h3>
+        <p>Simple code ko baad me expand karna mushkil hota hai.</p>
+        <p>
+          <b>Solution:</b> OOP me naye features easily add ho jate hain bina
+          purana code break kiye.
+        </p>
+      </section>
+      <section>
+        <h2>Basic JavaScript Example</h2>
+
+        <pre><code>class Car {
+    constructor(color) {
+        this.color = color;
+    }
+
+    start() {
+        console.log("Car start ho gayi");
+    }
+}
+
+let c1 = new Car("Red");
+c1.start();</code></pre>
+      </section>
+
+      <section>
+        <h2>4 Pillars of OOP</h2>
+
+        <h3>1. Encapsulation</h3>
+        <p>Data ko hide karna aur direct access se bachana.</p>
+
+        <pre><code>class Bank {
+    #balance = 1000;
+
+    getBalance() {
+        return this.#balance;
+    }
+}</code></pre>
+
+        <h3>2. Inheritance</h3>
+        <p>Ek class dusri class ke features use kare.</p>
+
+        <pre><code>class Animal {
+    eat() {
+        console.log("Khana kha raha hai");
+    }
+}
+
+class Dog extends Animal {}
+
+let d = new Dog();
+d.eat();</code></pre>
+
+        <h3>3. Polymorphism</h3>
+        <p>Same method alag behavior kare.</p>
+
+        <pre><code>class Animal {
+    speak() {
+        console.log("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+    speak() {
+        console.log("Dog bhonkta hai");
+    }
+}</code></pre>
+
+        <h3>4. Abstraction</h3>
+        <p>
+          Complex cheez ko simple banana aur unnecessary details hide karna.
+        </p>
+      </section>
+
+      <section>
+        <h2>Important Concepts</h2>
+        <ul>
+          <li><b>this:</b> current object ko refer karta hai</li>
+          <li><b>constructor:</b> object create hone par run hota hai</li>
+          <li><b>prototype:</b> inheritance system</li>
+          <li><b>static methods:</b> class ke sath call hoti hain</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Interview Questions</h2>
+        <ol>
+          <li>OOP kya hai?</li>
+          <li>Encapsulation ka real example do</li>
+          <li>Inheritance ka use kyu hota hai?</li>
+          <li>Polymorphism kya hota hai?</li>
+          <li>this keyword ka behavior explain karo</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Practice Tasks</h2>
+
+        <div class="task">
+          <h3>Task 1</h3>
+          <p>
+            Ek Student class banao jisme name aur marks ho aur ek method ho jo
+            result show kare.
+          </p>
+        </div>
+
+        <div class="task">
+          <h3>Task 2</h3>
+          <p>
+            Animal → Dog → Cat inheritance chain banao aur different sounds
+            print karo.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Homework</h2>
+
+        <h3>Homework 1</h3>
+        <p>Bank system banao:</p>
+        <ul>
+          <li>Deposit</li>
+          <li>Withdraw</li>
+          <li>Balance check</li>
+        </ul>
+
+        <h3>Homework 2</h3>
+        <p>Library system banao using OOP:</p>
+        <ul>
+          <li>Book class</li>
+          <li>User class</li>
+          <li>Issue/Return system</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
